@@ -1,4 +1,6 @@
+using Cysharp.Threading.Tasks;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 /// <summary>
 /// 게임 전체 최상위 싱글톤. 하위 시스템 초기화, 런 데이터 보관, 씬 흐름의 게이트웨이 역할.
@@ -167,6 +169,11 @@ public sealed partial class GameSystemManager : Singleton<GameSystemManager>
     private void Update()
     {
         if (!IsSingletonInstance)
+        {
+            return;
+        }
+
+        if (SceneManager.GetActiveScene().name == "LoginScene")
         {
             return;
         }
@@ -451,6 +458,7 @@ public sealed partial class GameSystemManager : Singleton<GameSystemManager>
         AdvanceRunDay();
         CurrentRun.CurrentFloor = node.Floor;
         CurrentRun.HighestFloor = System.Math.Max(CurrentRun.HighestFloor, node.Floor);
+        ReportHighestFloorIfAvailable();
 
         CombatContext = new CombatContext
         {
@@ -620,6 +628,14 @@ public sealed partial class GameSystemManager : Singleton<GameSystemManager>
         CurrentRun.CurrentDay += 1;
         Events?.RaiseDayChanged(CurrentRun.CurrentDay);
         Erosion?.AdvanceDay(CurrentRun.CurrentDay);
+    }
+
+    private void ReportHighestFloorIfAvailable()
+    {
+        if (AccountManager.TryGetInstance(out AccountManager account) && account.IsReady)
+        {
+            account.ReportHighestFloorAsync().Forget();
+        }
     }
 
     private int ResolveSafeZoneFloor(int safeIndex)

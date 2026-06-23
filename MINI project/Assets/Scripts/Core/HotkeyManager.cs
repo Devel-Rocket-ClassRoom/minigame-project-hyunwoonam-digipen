@@ -1,4 +1,8 @@
 using System;
+using TMPro;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.UI;
 
 /// <summary>
 /// 글로벌 단축키 입력 라우터. 어느 씬에서도 동작.
@@ -17,6 +21,11 @@ public sealed class HotkeyManager
     /// </summary>
     public void PollInput()
     {
+        if (IsTextInputFocused())
+        {
+            return;
+        }
+
         if (UnityEngine.Input.GetKeyDown(UnityEngine.KeyCode.I))
         {
             OnTogglePage?.Invoke(HotkeyPageId.Inventory);
@@ -51,6 +60,21 @@ public sealed class HotkeyManager
         // 동작 요약:
         // - GameSystemManagert에서 Update 폴링 호출을 등록.
         // - 키 매핑 테이블 초기화(추후 옵션에서 재바인딩 지원).
+    }
+
+    private static bool IsTextInputFocused()
+    {
+        GameObject selected = EventSystem.current != null
+            ? EventSystem.current.currentSelectedGameObject
+            : null;
+
+        if (selected == null)
+        {
+            return false;
+        }
+
+        return selected.GetComponent<TMP_InputField>() != null
+            || selected.GetComponent<InputField>() != null;
     }
 }
 

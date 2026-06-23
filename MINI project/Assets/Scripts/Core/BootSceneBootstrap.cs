@@ -1,7 +1,8 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 /// <summary>
-/// Boot 씬에서 전역 시스템/Overlay 초기화가 끝난 뒤 MainMenu로 진입한다.
+/// Boot 씬에서 전역 시스템/Overlay 초기화가 끝난 뒤 첫 진입 씬으로 이동한다.
 /// </summary>
 public sealed class BootSceneBootstrap : MonoBehaviour
 {
@@ -9,6 +10,8 @@ public sealed class BootSceneBootstrap : MonoBehaviour
     private GameSystemManager gameSystemManager;
     [SerializeField] 
     private bool loadMainMenuOnStart = true;
+    [SerializeField]
+    private string firstSceneName = "LoginScene";
 
     private void Awake()
     {
@@ -38,6 +41,12 @@ public sealed class BootSceneBootstrap : MonoBehaviour
         {
             GameLog.LogError("[BootSceneBootstrap] GameSystemManager.Scenes 가 초기화되지 않았습니다.");
             enabled = false;
+            return;
+        }
+
+        if (!string.IsNullOrEmpty(firstSceneName) && Application.CanStreamedLevelBeLoaded(firstSceneName))
+        {
+            SceneManager.LoadScene(firstSceneName);
             return;
         }
 

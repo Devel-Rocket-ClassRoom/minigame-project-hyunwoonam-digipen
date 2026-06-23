@@ -171,3 +171,10 @@ dotnet-tools.json
 /.codex/
 # 테스트
 Assets/Tests/
+# DLL binaries
+*.dll
+*.dll.meta
+*.bundle
+*.bundle.meta
+*.so
+*.so.meta

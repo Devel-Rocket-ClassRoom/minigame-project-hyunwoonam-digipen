@@ -171,3 +171,6 @@ dotnet-tools.json
 /.codex/
 # 테스트
 Assets/Tests/
+#dll
+*.dll
+*.dll.meta

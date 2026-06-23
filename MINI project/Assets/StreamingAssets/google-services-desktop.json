@@ -1,0 +1,49 @@
+{
+  "project_info": {
+    "project_number": "50399168073",
+    "firebase_url": "https://minigame-e2168-default-rtdb.asia-southeast1.firebasedatabase.app",
+    "project_id": "minigame-e2168",
+    "storage_bucket": "minigame-e2168.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:50399168073:android:d157d74be76435c4626198",
+        "android_client_info": {
+          "package_name": "com.DEVELROCKET.TheTower"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDPMpnP_lUmzAt2Ru9hIKrFWx-5uF7nTnI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:50399168073:android:e2713400cb828028626198",
+        "android_client_info": {
+          "package_name": "com.develocat.TheTower"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDPMpnP_lUmzAt2Ru9hIKrFWx-5uF7nTnI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
